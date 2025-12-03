@@ -216,8 +216,7 @@
         </div>
         
         <div id="powerup-container" class="powerup-indicator hidden">
-            <!-- Powerups injected here -->
-        </div>
+            </div>
 
         <div id="controls" class="hidden">
             <div style="display:flex; gap:10px;">
@@ -448,10 +447,17 @@ const santa = {
         
         // Scale to flip emoji horizontally
         ctx.scale(-1, 1); 
-        ctx.font = "50px serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText("🛷", 0, 0);
+        
+        // Draw Sled First
+        ctx.font = "50px serif";
+        ctx.fillText("🛷", 0, 5);
+        
+        // Draw Santa On Top (Offset slightly)
+        ctx.font = "20px serif";
+        ctx.fillText("🎅", 5, -15);
+        
         ctx.restore();
         
 
