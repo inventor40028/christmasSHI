@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santa's Nighttime Cursor Shake</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background-color: #000033; /* Dark night sky */
+        }
+        canvas {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        // Set canvas size
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // Colors
+        const WHITE = '#FFFFFF';
+        const RED = '#FF0000';
+        const GREEN = '#00FF00';
+        const BROWN = '#8B4513';
+        const BLACK = '#000000';
+        const BLUE = '#0000FF';
+        const YELLOW = '#FFFF00';
+        const DARK_BLUE = '#000033';
+        const STAR_YELLOW = '#FFFF99';
+        const MOON_GRAY = '#C0C0C0';
+
+        // Animation variables
+        const shakeAmplitude = 20; // Increased amplitude for more movement
+        let mouseX = canvas.width / 2; // Default to center
+        let mouseY = canvas.height / 2;
+
+        // Scale factor for bigger Santa
+        const santaScale = 1.2;
+
+        function drawNightChristmasBackground() {
+            // Night sky (already set as body background)
+
+            // Stars
+            ctx.fillStyle = STAR_YELLOW;
+            for (let i = 0; i < 100; i++) {
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * (canvas.height - 100);
+                const size = Math.random() * 2 + 1;
+                ctx.beginPath();
+                ctx.arc(x, y, size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Moon
+            ctx.fillStyle = MOON_GRAY;
+            ctx.beginPath();
+            ctx.arc(canvas.width - 100, 100, 50, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Snow ground
+            ctx.fillStyle = WHITE;
+            ctx.fillRect(0, canvas.height - 100, canvas.width, 100);
+
+            // Christmas tree
+            const treeX = canvas.width - 200;
+            const treeY = canvas.height - 200;
+
+            // Trunk
+            ctx.fillStyle = BROWN;
+            ctx.fillRect(treeX, treeY + 100, 40, 100);
+
+            // Leaves
+            ctx.fillStyle = GREEN;
+            ctx.beginPath();
+            ctx.moveTo(treeX + 40, treeY + 100);
+            ctx.lineTo(treeX - 40, treeY + 100);
+            ctx.lineTo(treeX, treeY);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(treeX + 30, treeY + 50);
+            ctx.lineTo(treeX - 30, treeY + 50);
+            ctx.lineTo(treeX, treeY - 50);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(treeX + 20, treeY);
+            ctx.lineTo(treeX - 20, treeY);
+            ctx.lineTo(treeX, treeY - 100);
+            ctx.closePath();
+            ctx.fill();
+
+            // Ornaments
+            ctx.fillStyle = RED;
+            ctx.beginPath();
+            ctx.arc(treeX, treeY - 50, 10, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = BLUE;
+            ctx.beginPath();
+            ctx.arc(treeX - 20, treeY + 20, 10, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = YELLOW;
+            ctx.beginPath();
+            ctx.arc(treeX + 20, treeY + 20, 10, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = RED;
+            ctx.beginPath();
+            ctx.arc(treeX, treeY + 80, 10, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function drawBackFacingSanta(shakeOffsetX = 0, shakeOffsetY = 0) {
+            const baseX = canvas.width / 2;
+            const baseY = canvas.height - 200; // Adjusted y for bigger size and better positioning
+
+            // Apply scale
+            ctx.save();
+            ctx.translate(baseX, baseY);
+            ctx.scale(santaScale, santaScale);
+            ctx.translate(-baseX, -baseY);
+
+            // Boots
+            ctx.fillStyle = BLACK;
+            ctx.fillRect(baseX - 30, baseY + 100, 25, 20);
+            ctx.fillRect(baseX + 5, baseY + 100, 25, 20);
+
+            // Ass as two bigger circles with cursor-based offset
+            ctx.fillStyle = RED;
+            ctx.beginPath();
+            ctx.arc(baseX - 15 + shakeOffsetX, baseY + 75 + shakeOffsetY, 25, 0, Math.PI * 2); // Bigger radius
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(baseX + 15 + shakeOffsetX, baseY + 75 + shakeOffsetY, 25, 0, Math.PI * 2); // Bigger radius
+            ctx.fill();
+
+            // Pants upper part
+            ctx.fillRect(baseX - 25, baseY + 20, 50, 50);
+
+            // Belt
+            ctx.fillStyle = BLACK;
+            ctx.fillRect(baseX - 25, baseY + 45, 50, 10);
+            ctx.fillStyle = YELLOW;
+            ctx.fillRect(baseX - 5, baseY + 45, 10, 10); // Buckle
+
+            // Jacket back
+            ctx.fillStyle = RED;
+            ctx.fillRect(baseX - 35, baseY - 50, 70, 70);
+
+            // Arms
+            ctx.fillRect(baseX - 50, baseY - 40, 15, 60);
+            ctx.fillRect(baseX + 35, baseY - 40, 15, 60);
+
+            // Hands (mittens)
+            ctx.fillStyle = WHITE;
+            ctx.beginPath();
+            ctx.arc(baseX - 43, baseY + 20, 10, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(baseX + 43, baseY + 20, 10, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Head back
+            ctx.fillStyle = WHITE;
+            ctx.beginPath();
+            ctx.arc(baseX, baseY - 80, 30, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Hat from back
+            ctx.fillStyle = RED;
+            ctx.beginPath();
+            ctx.moveTo(baseX - 30, baseY - 110);
+            ctx.lineTo(baseX + 30, baseY - 110);
+            ctx.lineTo(baseX, baseY - 160);
+            ctx.closePath();
+            ctx.fill();
+
+            // Pom-pom
+            ctx.fillStyle = WHITE;
+            ctx.beginPath();
+            ctx.arc(baseX, baseY - 160, 10, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Brim
+            ctx.fillRect(baseX - 30, baseY - 110, 60, 10);
+
+            ctx.restore();
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawNightChristmasBackground();
+
+            const baseX = canvas.width / 2;
+            const baseY = canvas.height - 200;
+            const relativeX = mouseX - baseX;
+            const relativeY = mouseY - baseY;
+            const shakeOffsetX = Math.max(-shakeAmplitude, Math.min(shakeAmplitude, relativeX / 20)); // Scale down movement
+            const shakeOffsetY = Math.max(-shakeAmplitude / 2, Math.min(shakeAmplitude / 2, relativeY / 20)); // Smaller vertical movement
+
+            drawBackFacingSanta(shakeOffsetX, shakeOffsetY);
+
+            requestAnimationFrame(animate);
+        }
+
+        // Event listeners for mouse and touch
+        canvas.addEventListener('mousemove', (event) => {
+            mouseX = event.clientX;
+            mouseY = event.clientY;
+        });
+
+        canvas.addEventListener('touchmove', (event) => {
+            if (event.touches.length > 0) {
+                mouseX = event.touches[0].clientX;
+                mouseY = event.touches[0].clientY;
+            }
+        });
+
+        // Start animation
+        animate();
+
+        // Handle window resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>

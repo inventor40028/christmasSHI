@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELECTRØ KID - THICC REAR SANTA RAVE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: radial-gradient(circle at center, #1a1a2e 0%, #000 100%);
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        /* --- DISCO BALL --- */
+        #disco-ball {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90px;
+            height: 90px;
+            background: radial-gradient(circle, #fff, #888);
+            border-radius: 50%;
+            box-shadow: 0 0 30px rgba(255,255,255,0.3);
+            z-index: 100;
+        }
+        .disco-beam {
+            position: absolute;
+            top: 45px;
+            left: 50%;
+            width: 3px;
+            height: 1200px;
+            background: rgba(255,255,255,0.1);
+            transform-origin: top;
+            pointer-events: none;
+        }
+
+        /* --- STAGE --- */
+        #stage {
+            position: relative;
+            width: 900px;
+            height: 600px;
+            border: 6px solid #222;
+            border-radius: 30px;
+            background: rgba(0,0,0,0.95);
+            box-shadow: 0 0 60px rgba(255, 0, 0, 0.2);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        /* --- SANTA CHARACTER (REAR VIEW) --- */
+        #santa {
+            position: relative;
+            margin-left: 100px;
+            width: 220px;
+            height: 350px;
+            transition: transform 0.05s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Hat (Back View) */
+        .santa-hat {
+            position: absolute;
+            top: -10px;
+            width: 80px;
+            height: 50px;
+            background: #ff0000;
+            border-radius: 40px 40px 5px 5px;
+            z-index: 10;
+        }
+        .santa-hat::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            right: -10px;
+            width: 25px;
+            height: 25px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        /* Hair/Beard showing from back */
+        .santa-hair-back {
+            position: absolute;
+            top: 35px;
+            width: 90px;
+            height: 40px;
+            background: #fff;
+            border-radius: 20px;
+            z-index: 9;
+        }
+
+        /* Main Coat */
+        .santa-body {
+            position: absolute;
+            top: 70px;
+            width: 130px;
+            height: 160px;
+            background: #ff0000;
+            border-radius: 40px 40px 20px 20px;
+            z-index: 5;
+            transition: all 0.1s ease;
+        }
+
+        /* THE BELT */
+        .santa-belt {
+            position: absolute;
+            top: 145px;
+            width: 140px;
+            height: 25px;
+            background: #111;
+            z-index: 7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* No buckle in back, or just a small gold detail */
+        .belt-detail {
+            width: 20px;
+            height: 25px;
+            background: #ffd700;
+            opacity: 0.3;
+        }
+
+        /* THE BOOTY (THICC) */
+        .santa-butt-container {
+            position: absolute;
+            top: 160px;
+            width: 160px;
+            height: 100px;
+            display: flex;
+            justify-content: center;
+            z-index: 6;
+        }
+        .cheek {
+            width: 85px;
+            height: 90px;
+            background: #ee0000;
+            border-radius: 50%;
+            margin: -5px;
+            box-shadow: inset -10px -10px 20px rgba(0,0,0,0.2);
+            transition: all 0.1s;
+        }
+
+        /* SHOES/BOOTS */
+        .santa-legs {
+            position: absolute;
+            top: 250px;
+            width: 120px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 4;
+        }
+        .boot {
+            width: 45px;
+            height: 35px;
+            background: #111;
+            border-radius: 10px 10px 5px 5px;
+            position: relative;
+            border-bottom: 5px solid #222;
+        }
+        .boot::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -2px;
+            width: 49px;
+            height: 12px;
+            background: #fff;
+            border-radius: 5px;
+        }
+
+        /* GRIND MODE ANIMATIONS */
+        @keyframes grindShake {
+            0% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(10px) scale(1.05); }
+            100% { transform: translateY(0) scale(1); }
+        }
+
+        @keyframes twerkCheeks {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(8px) scaleY(0.9); }
+            50% { transform: translateX(-8px) scaleY(1.1); }
+            75% { transform: translateX(8px) scaleY(0.9); }
+            100% { transform: translateX(0); }
+        }
+
+        .grinding .santa-body {
+            transform: translateY(5px) scaleX(1.1);
+        }
+
+        .grinding .cheek {
+            animation: twerkCheeks 0.1s infinite;
+            background: #ff1111;
+            box-shadow: 0 0 25px rgba(255,0,0,0.6);
+        }
+        
+        .grinding .santa-butt-container {
+            animation: grindShake 0.15s infinite;
+        }
+
+        /* Arms (Back View) */
+        .santa-arm {
+            position: absolute;
+            top: 90px;
+            width: 75px;
+            height: 28px;
+            background: #ff0000;
+            border-radius: 15px;
+            z-index: 4;
+        }
+        .arm-left { left: -25px; transform: rotate(20deg); transform-origin: right; }
+        .arm-right { right: -25px; transform: rotate(-20deg); transform-origin: left; }
+
+        .grinding .arm-left { transform: rotate(150deg); }
+        .grinding .arm-right { transform: rotate(-150deg); }
+
+        /* --- LYRICS --- */
+        #lyrics-container {
+            flex-grow: 1;
+            padding: 50px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        #active-lyrics {
+            font-size: 36px;
+            font-weight: 900;
+            line-height: 1.2;
+            text-transform: uppercase;
+            transition: all 0.1s;
+        }
+
+        .grinding #active-lyrics {
+            transform: scale(1.2) rotate(-2deg);
+            filter: drop-shadow(0 0 20px currentColor);
+        }
+
+        #instruction {
+            position: absolute;
+            bottom: 25px;
+            right: 30px;
+            color: #ff00ff;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+
+        .snowflake {
+            position: absolute;
+            color: white;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="disco-ball"></div>
+
+    <div id="stage">
+        <div id="santa">
+            <div class="santa-hat"></div>
+            <div class="santa-hair-back"></div>
+            <div class="santa-arm arm-left"></div>
+            <div class="santa-arm arm-right"></div>
+            <div class="santa-body"></div>
+            <div class="santa-belt">
+                <div class="belt-detail"></div>
+            </div>
+            <div class="santa-butt-container">
+                <div class="cheek"></div>
+                <div class="cheek"></div>
+            </div>
+            <div class="santa-legs">
+                <div class="boot"></div>
+                <div class="boot"></div>
+            </div>
+        </div>
+        
+        <div id="lyrics-container">
+            <div id="active-lyrics"></div>
+        </div>
+
+        <div id="instruction">HOLD [SPACE] TO ACTIVATE THE GRIND ⚡</div>
+    </div>
+
+    <script>
+        const lyricsList = [
+            "ALL I WANT FOR CHRISTMAS...",
+            "IS YOUUUUUU! 🎶",
+            "ELECTRØ KID ON THE BEAT ⚡",
+            "WATCH ST. NICK WORK!",
+            "THICC CHRISTMAS VIBES",
+            "SHAKE IT FOR THE NORTH POLE",
+            "I don't want a lot for Christmas",
+            "Just this absolute RAVE",
+            "Make my wish come true...",
+            "⚡ GRIND MODE: MAXIMUM ⚡"
+        ];
+
+        const colors = ['#00f2ff', '#00ff95', '#ff00ff', '#ffff00', '#ff0000', '#ffffff'];
+        const santa = document.getElementById('santa');
+        const lyricsDisplay = document.getElementById('active-lyrics');
+        const discoBall = document.getElementById('disco-ball');
+        const stage = document.getElementById('stage');
+
+        let lyricIndex = 0;
+        let charIndex = 0;
+        let isGrinding = false;
+        let frameCount = 0;
+
+        // Initialize Disco Beams
+        for(let i=0; i<20; i++) {
+            let beam = document.createElement('div');
+            beam.className = 'disco-beam';
+            beam.style.transform = `translateX(-50%) rotate(${i * 18}deg)`;
+            discoBall.appendChild(beam);
+        }
+
+        // Snowflakes
+        function createSnow() {
+            const flake = document.createElement('div');
+            flake.className = 'snowflake';
+            flake.innerHTML = '❄';
+            flake.style.left = Math.random() * 100 + '%';
+            flake.style.top = '-20px';
+            flake.style.opacity = Math.random();
+            stage.appendChild(flake);
+
+            let pos = -20;
+            let fall = setInterval(() => {
+                pos += isGrinding ? 8 : 2; 
+                flake.style.top = pos + 'px';
+                if (pos > 600) {
+                    clearInterval(fall);
+                    flake.remove();
+                }
+            }, 20);
+        }
+        setInterval(createSnow, 100);
+
+        // Input Management
+        window.addEventListener('keydown', (e) => {
+            if (e.code === 'Space') {
+                e.preventDefault();
+                if (!isGrinding) {
+                    isGrinding = true;
+                    santa.classList.add('grinding');
+                }
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (e.code === 'Space') {
+                isGrinding = false;
+                santa.classList.remove('grinding');
+            }
+        });
+
+        // Animation Loop
+        function mainLoop() {
+            frameCount++;
+            
+            if (isGrinding) {
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                discoBall.style.boxShadow = `0 0 60px ${color}`;
+                stage.style.borderColor = color;
+                document.body.style.background = `radial-gradient(circle at center, ${color}55 0%, #000 100%)`;
+                
+                lyricsDisplay.style.color = color;
+                
+                const beams = document.querySelectorAll('.disco-beam');
+                beams.forEach((b, i) => {
+                    b.style.background = `linear-gradient(to bottom, ${color}, transparent)`;
+                    b.style.transform = `translateX(-50%) rotate(${(i * 18) + (frameCount * 4)}deg)`;
+                });
+            } else {
+                discoBall.style.boxShadow = '0 0 20px rgba(255,255,255,0.2)';
+                stage.style.borderColor = '#222';
+                document.body.style.background = 'radial-gradient(circle at center, #1a1a2e 0%, #000 100%)';
+                
+                const beams = document.querySelectorAll('.disco-beam');
+                beams.forEach((b, i) => {
+                    b.style.background = 'rgba(255,255,255,0.05)';
+                    b.style.transform = `translateX(-50%) rotate(${(i * 18) + (frameCount * 0.5)}deg)`;
+                });
+            }
+            requestAnimationFrame(mainLoop);
+        }
+        mainLoop();
+
+        // Lyrics Management
+        function updateLyrics() {
+            let line = lyricsList[lyricIndex];
+            
+            if (charIndex < line.length) {
+                lyricsDisplay.innerHTML += line[charIndex];
+                charIndex++;
+                setTimeout(updateLyrics, isGrinding ? 30 : 80); 
+            } else {
+                setTimeout(() => {
+                    lyricsDisplay.innerHTML = "";
+                    charIndex = 0;
+                    lyricIndex = (lyricIndex + 1) % lyricsList.length;
+                    updateLyrics();
+                }, 1800);
+            }
+        }
+        updateLyrics();
+
+        // Idle Santa Movement
+        function idleMove() {
+            if (!isGrinding) {
+                const bounce = Math.sin(Date.now() / 300) * 10;
+                santa.style.transform = `translateY(${bounce}px)`;
+            }
+            requestAnimationFrame(idleMove);
+        }
+        idleMove();
+
+    </script>
+</body>
+</html>

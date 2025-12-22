@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Santa's Lyric-Synced Christmas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(to bottom, #001d3d 0%, #003566 100%);
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Georgia', serif;
+        }
+
+        /* --- STAGE --- */
+        #stage {
+            position: relative;
+            width: 950px;
+            height: 600px;
+            background: linear-gradient(to bottom, #001d3d 70%, #ffffff 70%);
+            border: 12px solid #2c3e50;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        /* --- BACKGROUND ELEMENTS --- */
+        .light-string {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 40px;
+            display: flex;
+            justify-content: space-around;
+            z-index: 30;
+        }
+        .bulb {
+            width: 12px;
+            height: 18px;
+            border-radius: 50% 50% 40% 40%;
+            animation: twinkle 1s infinite alternate;
+        }
+        @keyframes twinkle {
+            from { opacity: 0.4; filter: brightness(0.8); }
+            to { opacity: 1; filter: brightness(1.5) drop-shadow(0 0 8px currentColor); }
+        }
+
+        /* Tree moved closer to center (left: 220px instead of 60px) */
+        .tree {
+            position: absolute;
+            bottom: 180px;
+            left: 220px;
+            z-index: 2;
+            transition: all 0.5s ease;
+        }
+        .tree-layer {
+            width: 0; height: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-bottom: 70px solid #1b4332;
+            margin-bottom: -35px;
+        }
+        .tree-layer.mid { border-left-width: 50px; border-right-width: 50px; border-bottom-width: 60px; }
+        .tree-layer.top { border-left-width: 40px; border-right-width: 40px; border-bottom-width: 50px; }
+        .tree-trunk { width: 25px; height: 30px; background: #432818; margin: 0 auto; }
+        
+        #fireplace {
+            position: absolute;
+            bottom: 180px;
+            left: 50%;
+            transform: translateX(-50%) scale(0);
+            width: 150px;
+            height: 100px;
+            background: #7f5539;
+            border: 4px solid #432818;
+            border-radius: 5px;
+            z-index: 1;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .fire {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 40px;
+            background: #ff6000;
+            border-radius: 50% 50% 20% 20%;
+            animation: flicker 0.2s infinite;
+        }
+        @keyframes flicker {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.2) rotate(5deg); }
+        }
+
+        #reindeer {
+            position: absolute;
+            bottom: 180px;
+            right: -100px;
+            font-size: 50px;
+            z-index: 2;
+            transition: right 1s ease-out;
+        }
+
+        /* --- SANTA ANATOMY --- */
+        #santa {
+            position: absolute;
+            bottom: 110px; 
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 260px;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.5s ease;
+        }
+
+        .santa-hat { 
+            width: 65px; 
+            height: 45px; 
+            background: #d90429; 
+            border-radius: 40px 40px 5px 5px; 
+            position: relative; 
+            z-index: 20; 
+            margin-bottom: -15px; 
+        }
+        .santa-hat::after { 
+            content: ''; 
+            position: absolute; 
+            top: -10px; 
+            right: -5px; 
+            width: 20px; 
+            height: 20px; 
+            background: white; 
+            border-radius: 50%; 
+        }
+
+        .santa-face { 
+            width: 75px; 
+            height: 70px; 
+            background: #ffdbac; 
+            border-radius: 50%; 
+            position: relative; 
+            z-index: 10; 
+        }
+        .eye { position: absolute; top: 30px; width: 6px; height: 6px; background: #333; border-radius: 50%; }
+        .eye.left { left: 22px; } .eye.right { right: 22px; }
+
+        .santa-beard { 
+            width: 85px; 
+            height: 90px; 
+            background: white; 
+            border-radius: 0 0 45px 45px; 
+            margin-top: -35px; 
+            z-index: 25; 
+            position: relative;
+        }
+
+        .santa-body { 
+            width: 110px; 
+            height: 120px; 
+            background: #d90429; 
+            border-radius: 40px 40px 20px 20px; 
+            margin-top: -20px; 
+            position: relative; 
+            border-bottom: 12px solid white; 
+            z-index: 5; 
+        }
+        
+        .santa-belt { position: absolute; top: 55px; width: 100%; height: 16px; background: #222; }
+        .buckle { position: absolute; left: 50%; transform: translateX(-50%); width: 24px; height: 24px; background: #ffd700; top: -4px; border: 2px solid #b8860b; }
+
+        .arm { 
+            position: absolute; 
+            width: 30px; 
+            height: 80px; 
+            background: #d90429; 
+            border-radius: 15px; 
+            top: 135px; 
+            z-index: 4; 
+            transition: transform 0.3s ease; 
+        }
+        .arm.left { left: 0px; transform-origin: top center; transform: rotate(15deg); }
+        .arm.right { right: 0px; transform-origin: top center; transform: rotate(-15deg); }
+
+        .boot { 
+            position: absolute; 
+            bottom: -15px; 
+            width: 45px; 
+            height: 30px; 
+            background: #222; 
+            border-radius: 8px 8px 4px 4px; 
+            z-index: 2;
+        }
+        .boot.left { left: 15px; } .boot.right { right: 15px; }
+
+        /* --- PROPS --- */
+        #present {
+            position: absolute;
+            bottom: 150px;
+            right: 250px;
+            width: 60px;
+            height: 60px;
+            background: #3a86ff;
+            border-radius: 5px;
+            z-index: 5;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        #present::before { content: ''; position: absolute; left: 50%; transform: translateX(-50%); width: 10px; height: 100%; background: #ffbe0b; }
+        #present::after { content: '🎀'; position: absolute; top: -20px; left: 15px; font-size: 24px; }
+
+        #lyrics-container { width: 100%; height: 120px; background: #fff; display: flex; justify-content: center; align-items: center; border-top: 4px solid #efefef; z-index: 40; }
+        #active-lyrics { font-size: 32px; color: #d90429; font-weight: 900; text-align: center; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* --- ANIMATIONS --- */
+        @keyframes walkCycle { 0%, 100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-8px) rotate(5deg); } }
+        .state-walking .boot.left { animation: walkCycle 0.5s infinite; }
+        .state-walking .boot.right { animation: walkCycle 0.5s infinite reverse; }
+        
+        @keyframes waveHand { 0%, 100% { transform: rotate(-15deg); } 50% { transform: rotate(-160deg); } }
+        .state-waving .arm.right { animation: waveHand 0.6s infinite ease-in-out; }
+        
+        @keyframes jumpJoy { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-60px); } }
+        .state-chorus { animation: jumpJoy 0.4s infinite; }
+        
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+        .heart-active { animation: pulse 0.5s infinite; color: #ff006e; }
+
+        .snowflake { position: absolute; color: white; pointer-events: none; z-index: 1; }
+    </style>
+</head>
+<body>
+
+    <div id="stage">
+        <div class="light-string" id="lights"></div>
+        
+        <div id="fireplace">
+            <div class="fire"></div>
+        </div>
+
+        <div class="tree" id="mainTree">
+            <div class="tree-layer top"></div>
+            <div class="tree-layer mid"></div>
+            <div class="tree-layer"></div>
+            <div class="tree-trunk"></div>
+        </div>
+
+        <div id="reindeer">🦌</div>
+
+        <div id="present"></div>
+        
+        <div id="santa">
+            <div class="santa-hat"></div>
+            <div class="santa-face">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+            </div>
+            <div class="santa-beard"></div>
+            <div class="arm left"></div>
+            <div class="arm right"></div>
+            <div class="santa-body">
+                <div class="santa-belt">
+                    <div class="buckle"></div>
+                </div>
+            </div>
+            <div class="boot left"></div>
+            <div class="boot right"></div>
+        </div>
+
+        <div id="lyrics-container">
+            <div id="active-lyrics">GET READY...</div>
+        </div>
+    </div>
+
+    <script>
+        const songScript = [
+            { text: "I don't want a lot for Christmas", action: "walk-right", duration: 3000 },
+            { text: "There is just one thing I need", action: "wave", duration: 3000 },
+            { text: "I don't care about the presents", action: "reject-present", duration: 3000 },
+            { text: "Underneath the Christmas tree", action: "highlight-tree", duration: 3000 },
+            { text: "I don't need to hang my stocking", action: "look-around", duration: 3000 },
+            { text: "There upon the fireplace...", action: "show-fireplace", duration: 3500 },
+            { text: "Santa Claus won't make me happy", action: "point-self", duration: 3000 },
+            { text: "With a toy on Christmas Day", action: "spin", duration: 3000 },
+            { text: "I just want you for my own", action: "heart-pose", duration: 3000 },
+            { text: "All I want for Christmas...", action: "reindeer-entry", duration: 2500 },
+            { text: "IS YOUUUUUU! ❤️", action: "chorus-dance", duration: 6000 }
+        ];
+
+        const santa = document.getElementById('santa');
+        const lyricsDisplay = document.getElementById('active-lyrics');
+        const present = document.getElementById('present');
+        const stage = document.getElementById('stage');
+        const tree = document.getElementById('mainTree');
+        const fireplace = document.getElementById('fireplace');
+        const reindeer = document.getElementById('reindeer');
+        
+        const lightColors = ['#ff0000', '#00ff00', '#ffff00', '#0000ff', '#ff00ff'];
+        const lightsContainer = document.getElementById('lights');
+        for(let i=0; i<30; i++) {
+            const b = document.createElement('div');
+            b.className = 'bulb';
+            b.style.backgroundColor = lightColors[i % lightColors.length];
+            b.style.color = lightColors[i % lightColors.length];
+            b.style.animationDelay = (Math.random() * 2) + 's';
+            lightsContainer.appendChild(b);
+        }
+
+        let scriptIndex = 0;
+
+        function createSnow() {
+            const flake = document.createElement('div');
+            flake.className = 'snowflake';
+            flake.innerHTML = '❄';
+            flake.style.left = Math.random() * 100 + '%';
+            flake.style.top = '-20px';
+            flake.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            stage.appendChild(flake);
+            let pos = -20;
+            let fall = setInterval(() => {
+                pos += 3;
+                flake.style.top = pos + 'px';
+                if (pos > 600) { clearInterval(fall); flake.remove(); }
+            }, 30);
+        }
+        setInterval(createSnow, 180);
+
+        function updateAnimation(action) {
+            santa.className = "";
+            santa.style.left = "50%";
+            santa.style.transform = "translateX(-50%)";
+            const armL = santa.querySelector('.arm.left');
+            const armR = santa.querySelector('.arm.right');
+            armL.style.transform = "rotate(15deg)";
+            armR.style.transform = "rotate(-15deg)";
+            
+            tree.style.transform = "scale(1)";
+            fireplace.style.transform = "translateX(-50%) scale(0)";
+
+            switch(action) {
+                case "walk-right":
+                    santa.classList.add('state-walking');
+                    santa.style.left = "65%";
+                    break;
+                case "wave":
+                    santa.classList.add('state-waving');
+                    santa.style.left = "65%";
+                    break;
+                case "reject-present":
+                    santa.style.left = "30%";
+                    armR.style.transform = "rotate(-100deg)";
+                    present.style.transform = "translateX(50px) rotate(45deg)";
+                    break;
+                case "highlight-tree":
+                    santa.style.left = "55%"; // Move Santa closer to the tree
+                    armL.style.transform = "rotate(140deg)";
+                    tree.style.transform = "scale(1.2)";
+                    tree.style.filter = "drop-shadow(0 0 15px gold)";
+                    break;
+                case "show-fireplace":
+                    fireplace.style.transform = "translateX(-50%) scale(1)";
+                    santa.style.left = "75%";
+                    armL.style.transform = "rotate(120deg)";
+                    break;
+                case "heart-pose":
+                    armL.style.transform = "rotate(110deg) translateX(5px)";
+                    armR.style.transform = "rotate(-110deg) translateX(-5px)";
+                    break;
+                case "reindeer-entry":
+                    reindeer.style.right = "80px";
+                    santa.style.transform = "translateX(-50%) scaleY(0.85)";
+                    break;
+                case "chorus-dance":
+                    santa.classList.add('state-chorus');
+                    reindeer.style.transform = "translateY(-20px)";
+                    lyricsDisplay.classList.add('heart-active');
+                    break;
+                case "spin":
+                    santa.style.transform = "translateX(-50%) rotateY(720deg)";
+                    break;
+                case "point-self":
+                    armR.style.transform = "rotate(-140deg)";
+                    break;
+            }
+        }
+
+        function runScript() {
+            const current = songScript[scriptIndex];
+            lyricsDisplay.innerHTML = "";
+            let charIdx = 0;
+            const type = () => {
+                if (charIdx < current.text.length) {
+                    lyricsDisplay.innerHTML += current.text[charIdx];
+                    charIdx++;
+                    setTimeout(type, 45);
+                }
+            };
+            type();
+            updateAnimation(current.action);
+
+            setTimeout(() => {
+                scriptIndex = (scriptIndex + 1) % songScript.length;
+                runScript();
+            }, current.duration);
+        }
+
+        setTimeout(runScript, 1000);
+    </script>
+</body>
+</html>
